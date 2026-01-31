@@ -8,7 +8,7 @@ Author Kit follows patterns that are more similar to common industry patterns li
 ## Why does section content default to full width instead of being in a container?
 We believe the best code is no code. We also believe code is more readable when you opt-in rather than opt-out. I would encourage you to look at the hero block of AEM Boilerplate. The very first property is `max-width: unset`. This is saying, "The very first thing I need you to is undo the styles being forced upon me."
 
-## Why is there a dedicated section-metadata block?
+## Why is there a dedicated section-metadata JS & CSS?
 We have found section-metadata to be a powerful pattern to control layouts surrounding blocks. It's also quite common to not need section-metadata when working with higher priority or LCP-bound blocks (hero, etc). As such, placing all section styles in `styles.css` and putting section logic in the critical path of LCP to be non-ideal. It's a core Edge Delivery principle: only load styles and logic when you need them.
 
 ## Why is there a "Card" block and not a "Cards" block?
