@@ -25,7 +25,7 @@ It's not required, but it is recommended. For two reasons:
 It's unfortunate these are now specified in multiple places: Config Bus, code, etc. but we feel this is creates the best experience for all personas: author, administrator, QA, and developer.
 
 ## Why are fragments and other "embed" type blocks required to be a link?
-Given the purposefully flat structure of Edge Delivery documents, it's quite common to need "just one more" layer of nesting. This could be anything from placing a youtube video next to text inside a section or placing columns inside a tab component. We've seen a lot of awkward implementations to work around the `section > block` relationship. Codifying `section > block > link` as a repeatable and useable pattern alleviates a lot of these poor implementations.
+Given the purposefully flat structure of Edge Delivery documents, it's quite common to need "just one more" layer of nesting. This could be anything from placing a youtube video next to text inside some columns or placing columns inside a tab component. We've seen a lot of awkward implementations to work around the `section > block` relationship. Codifying `section > block > link` as a repeatable and useable pattern alleviates a lot of these poor implementations.
 
 ## My site is not multilingual, do I need locales?
 No. You can remove this.
