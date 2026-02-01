@@ -1,22 +1,19 @@
 If you're coming from AEM Boilerplate or Block Collection, you may notice some foundational differences with Author Kit. The following FAQ should hopefully answer the most common questions.
 
 ## Why are sections decorated slightly different than AEM Boilerplate?
-Boilerplate's section classes are created based on the blocks inside them. As such, a section could have `hero-container`, `columns-container`, or both: `hero-container columns-container`. Developers are then required to know up front all possible combinations when using these classes. This is also in addition to any styles that may be applied from section metadata. It's far too easy to run into scoping and specificity issues when working with classes setup this way.
+In Author Kit, the only classes that get applied to a top-level section are the ones authors explicitly add.
 
-Author Kit follows patterns that are more similar to common industry patterns like Bootstrap and Tailwind. You have a section, a container, and then default content or block content. Each continuous group of content (default or blocks) will be placed into a container that you can style.
+Boilerplate's section container classes are created based on the blocks inside them. As such, a section could have `hero-container`, `columns-container`, or both: `hero-container columns-container`. Developers are then required to know up front all possible combinations when using these classes. This is also in addition to any styles that may be applied from section metadata. It's far too easy to run into scoping and specificity issues when working with classes setup this way.
 
-## Why does _block content_ default to full width instead of having container-like styling?
-We believe the best code is no code. We also believe code is more readable when you opt-in rather than opt-out. I would encourage you to look at the hero block of AEM Boilerplate. The very first property is `max-width: unset`. This is saying, "The very first thing I need you to is undo the styles I was originally given."
-
-In Author Kit, the direct children of a section are typically called either `default-content` or `block-content`. It's quite uncommon to have `default-content` go edge to edge in a section and as such, `default-content` still gets container-like treatment by default.
+This is all a long winded way of saying: in Author Kit: the block or the author decides what should be full width. Not the global site styles. You can always set `block-content` to be contained in `styles.css` if you prefer all blocks to be contained as the default experience.
 
 ## Why is there dedicated section-metadata JS & CSS?
-We have found section-metadata to be a powerful pattern to control layouts surrounding blocks. It's also quite common to not need section-metadata when working with higher priority or LCP-bound blocks (hero, etc). As such, placing all section styles in `styles.css` and putting section logic in the critical path of LCP to be non-ideal. It's a core Edge Delivery principle: only load styles and logic when you need them.
+We have found section-metadata to be a powerful pattern to control layouts surrounding blocks. It's also quite common to not need section-metadata when working with higher priority or LCP-bound blocks (heros, etc). As such, placing all section styles in `styles.css` and putting section logic in the critical path of LCP to be non-ideal. It's a core Edge Delivery principle: only load styles and logic when you need them.
 
 ## Why is there a "Card" block and not a "Cards" block?
 The authoring ergonomics of calling a singleton something plural can fall down when you want to style an individual item. Example: "I want to style one card in my cards block, how do I do this?" Note: there is a tradeoff here. You will end up making more table-based blocks if you have many authored cards. If you prefer to have a "cards" block, you can always make one.
 
-Keeping consistent pluralization patterns for authors helps with discoverability and reduces training. Which also goes hand in hand with keeping a leaner and more maintainable codebase. The way your organize a series of card blocks is the exact same way you handle a series of teaser(s), video(s), and more. Structurally, keeping these the same will require fewer mental hurdles when writing layout code section metadata.
+Keeping consistent pluralization patterns for authors helps with discoverability and reduces training. Which also goes hand in hand with keeping a leaner and more maintainable codebase. The way you organize a series of card blocks is the exact same way you handle a series of teaser(s), carousel(s), and more. Structurally, keeping these the same will require fewer mental hurdles when writing layout code in section metadata.
 
 ## Why do I need to specify a production hostname for my project?
 It's not required, but it is recommended. For two reasons:
