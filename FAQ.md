@@ -5,8 +5,10 @@ Boilerplate's section classes are created based on the blocks inside them. As su
 
 Author Kit follows patterns that are more similar to common industry patterns like Bootstrap and Tailwind. You have a section, a container, and then default content or block content. Each continuous group of content (default or blocks) will be placed into a container that you can style.
 
-## Why does section content default to full width instead of being in a container?
-We believe the best code is no code. We also believe code is more readable when you opt-in rather than opt-out. I would encourage you to look at the hero block of AEM Boilerplate. The very first property is `max-width: unset`. This is saying, "The very first thing I need you to is undo the styles being forced upon me."
+## Why does _block content_ default to full width instead of having container-like styling?
+We believe the best code is no code. We also believe code is more readable when you opt-in rather than opt-out. I would encourage you to look at the hero block of AEM Boilerplate. The very first property is `max-width: unset`. This is saying, "The very first thing I need you to is undo the styles I was originally given."
+
+In Author Kit, the direct children of a section are typically called either `default-content` or `block-content`. It's quite uncommon to have `default-content` go edge to edge in a section and as such, `default-content` still gets container-like treatment by default.
 
 ## Why is there dedicated section-metadata JS & CSS?
 We have found section-metadata to be a powerful pattern to control layouts surrounding blocks. It's also quite common to not need section-metadata when working with higher priority or LCP-bound blocks (hero, etc). As such, placing all section styles in `styles.css` and putting section logic in the critical path of LCP to be non-ideal. It's a core Edge Delivery principle: only load styles and logic when you need them.
