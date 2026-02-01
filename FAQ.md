@@ -42,14 +42,15 @@ A few reasons.
 1. As noted above, `ak.js` also does not include RUM functions itself.
 1. Author Kit simply works more efficiently having been created based on lessons learned from many real-world projects.
 
-## Why is Author Kit seemingly faster than Boilerplate?
-Both projects are _incredibly_ fast, but there are some limited scenarios where Author Kit is faster. This has a lot to do with the micro optimizations sprinkled through out the codebase. A few examples:
+## Is Author Kit faster than Boilerplate?
+Both projects are _incredibly_ fast, but there are some limited scenarios where Author Kit can be faster. This has a lot to do with the micro optimizations sprinkled through out the codebase. A few examples:
 
 1. The overall codebase is smaller. Beyond what was mentioned above, there are fewer `eslint-disable` statements, smaller functions, less redundant functions, etc. Fewer bytes over the wire means faster responses. This is especially true when it comes to delivering the LCP element.
 1. Icons are only loaded for the immediate section being loaded, not all icons for the entire page.
 1. There's less DOM manipulation happening during decoration. Fewer class names being added, fewer data attributes, fewer synthetic blocks, etc.
 1. Using `for` instead of `forEach` is shown to be more efficient (though only in extreme cases).
 1. It is obsessively parallelized where possible. If an async function or module can be run or imported concurrently without any performance pentalty, Author Kit will do it.
+1. Because Author Kit provides more structure and extensibility points, as your project grows in complexity, you are less likely to write code in a way that could negatively impact performance.
 
 ## Am I losing any functionality?
 Mostly the opposite. Author Kit prides itself on having more knobs and dials to help your project scale. We believe the features in Author Kit are a matter of _when_ your project needs them, not a matter of _if_ they will need them. The README of this codebase covers many of these features.
