@@ -1,17 +1,15 @@
 If you're coming from AEM Boilerplate or Block Collection, you may notice some foundational differences with Author Kit. The following FAQ should hopefully answer the most common questions.
 
 ## Why are sections decorated slightly different than AEM Boilerplate?
-In Author Kit, the only classes that get applied to a top-level section are the ones authors explicitly add.
-
 Boilerplate's section container classes are created based on the blocks inside them. As such, a section could have `hero-container`, `columns-container`, or both: `hero-container columns-container`. Developers are then required to know up front all possible combinations when using these classes. This is also in addition to any styles that may be applied from section metadata. It's far too easy to run into scoping and specificity issues when working with classes setup this way.
 
-This is all a long winded way of saying: in Author Kit: the block or the author decides what should be full width. Not the global site styles. You can always set `block-content` to be contained in `styles.css` if you prefer all blocks to be contained as the default experience.
+In Author Kit, the only classes that get applied to a top-level section are the ones authors add. Additionally, the "container" elements directly below sections are gouped by either `default-content` or `block-content`. For `block-content` these will default to be full-width which is also different from AEM Boilerplate. This means blocks do not have to [unset](https://github.com/adobe/aem-boilerplate/blob/main/blocks/hero/hero.css#L2) default styling as their first order of business.
 
 ## Why is there dedicated section-metadata JS & CSS?
-We have found section-metadata to be a powerful pattern to control layouts surrounding blocks. It's also quite common to not need section-metadata when working with higher priority or LCP-bound blocks (heros, etc). As such, placing all section styles in `styles.css` and putting section logic in the critical path of LCP to be non-ideal. It's a core Edge Delivery principle: only load styles and logic when you need them.
+We have found section-metadata to be a powerful pattern to control layouts surrounding blocks. It's also quite common to not need section-metadata when working with higher priority or LCP-bound blocks (heros, etc). As such, placing all section styles in `styles.css` and putting optional section-metadata logic in the critical path of LCP to be non-ideal. It's a core Edge Delivery principle: only load styles and logic when you need them.
 
 ## Why is there a "Card" block and not a "Cards" block?
-The authoring ergonomics of calling a singleton something plural can fall down when you want to style an individual item. Example: "I want to style one card in my cards block, how do I do this?" Note: there is a tradeoff here. You will end up making more table-based blocks if you have many authored cards. If you prefer to have a "cards" block, you can always make one.
+The authoring ergonomics of calling a singleton something plural can fall down when you want to style an individual item. Example: "I want to style one card in my cards block, how do I do this?" Note: there is a tradeoff here. You will end up making more table-based blocks if you have many authored cards. If you find you're making too many tables or you prefer to have a "cards" block, you can always make one.
 
 Keeping consistent pluralization patterns for authors helps with discoverability and reduces training. Which also goes hand in hand with keeping a leaner and more maintainable codebase. The way you organize a series of card blocks is the exact same way you handle a series of teaser(s), carousel(s), and more. Structurally, keeping these the same will require fewer mental hurdles when writing layout code in section metadata.
 
