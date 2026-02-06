@@ -30,12 +30,12 @@ No. You can remove this.
 ## Why is AEM Opterational Telemetry (RUM) a separate file?
 First and foremost, there should be no material performance penatly having this as a separate file. This is purely a separation of concerns choice. The functions that decorate your site and the functions that fulfill your contractual obligations to Adobe should be treated separately.
 
-## Why is `ak.js` so much smaller than `aem.js`?
+## Why is `ak.js` smaller than `aem.js`?
 A few reasons.
 
 1. Author Kit heavily leans into Edge Delivery best practices. It often subscribes to these principles _more_ than Boilerplate. Here's an example: Adobe will often tell developers not to place any code in the critical path of LCP. If you look at `aem.js`, you will find many functions not needed to get to LCP: `createOptimizedPicture`, `buildBlock`, `decorateIcon`, `readBlockConfig`, etc. Author Kit places these non-critical functions into separate files that can be used when needed.
 1. As noted above, `ak.js` also does not include RUM functions itself.
-1. Author Kit simply works more efficiently having been created based on lessons learned from many real-world projects.
+1. Author Kit has been created based on lessons learned from many real-world projects.
 
 ## Is Author Kit faster than Boilerplate?
 Both projects are _incredibly_ fast, but there are some limited scenarios where Author Kit can be faster. This has a lot to do with the micro optimizations sprinkled through out the codebase. A few examples:
@@ -48,16 +48,16 @@ Both projects are _incredibly_ fast, but there are some limited scenarios where 
 1. Because Author Kit provides more structure and extensibility points, as your project grows in complexity, you are less likely to write code in a way that could negatively impact performance.
 
 ## Am I losing any functionality?
-Mostly the opposite. Author Kit prides itself on having more knobs and dials to help your project scale. We believe the features in Author Kit are a matter of _when_ your project needs them, not a matter of _if_ they will need them. The README of this codebase covers many of these features.
+Author Kit prides itself on having a lot of knobs and dials to help your project scale. We believe the features in Author Kit are a matter of _when_ your project needs them, not a matter of _if_ they will need them. The README of this codebase covers many of these features.
 
 ### What is known to be missing
 1. There is no `lighthouse=on` check - We believe you should be transparent about performance of a page.
-2. There is no synthetic hero block built - This has proven to cause confusion with authors and developers alike.
+2. There is no hero auto block built - This has proven to cause confusion with authors and developers alike.
 3. There is no `delayed.js` - Only create this if you truly need it.
 
 ## What's the catch if I use Author Kit?
 1. Author Kit is a _community project_ publicly maintained by Adobe employees. As of this writing, it is not an official boilerplate and thus, it is not officially supported beyond Discord and public GitHub issues.
-2. The notable differences above makes Author Kit a poor upgrade from a Boilerplate-based project. Much like comparing traditional AEM to Edge Delivery; there is no free lunch. New features and radical improvements come with breaking changes. We do not recommend trying to upgrade an existing Boilerplate-based project to Author Kit.
-3. While Author Kit is based on very mature and very large projects, it's relatively young itself. As such, Author Kit is going through fairly rapid improvements. Getting changes from upstream may feel laborious.
-4. Nearly all Adobe boilerplates are inspired by the original. As such, projects like Adobe Commerce, Universal Editor, AEM Forms, Dynamic Media, and more will be more work to port to Author Kit.
+2. The notable differences above makes Author Kit a poor upgrade from a Boilerplate-based project. Much like comparing traditional AEM to Edge Delivery; there is no free lunch. New and radical features come with breaking changes. We do not recommend trying to upgrade an existing Boilerplate-based project to Author Kit.
+3. While Author Kit is based on mature and large projects, it's relatively young itself. As such, Author Kit is going through fairly rapid improvements. Getting changes from upstream may feel laborious.
+4. Nearly all Adobe boilerplates are inspired by the original. This can make moving features more work up front.
 5. Author Kit can often be a place for researching early-access ideas. As such, if we find a feature is not adopted by the overall community, we will remove it. Some currently live examples: Schedules (promotions), Quick Edit, and Focal Point.
