@@ -9,9 +9,11 @@ In Author Kit, the only classes that get applied to a top-level section are the 
 We have found section-metadata to be a powerful pattern to control layouts surrounding blocks. It's also quite common to not need section-metadata when working with higher priority or LCP-bound blocks (heros, etc). As such, placing all section styles in `styles.css` and putting optional section-metadata logic in the critical path of LCP to be non-ideal. It's a core Edge Delivery principle: only load styles and logic when you need them.
 
 ## Why is there a "Card" block and not a "Cards" block?
-The authoring ergonomics of calling a singleton something plural can fall down when you want to style an individual item. Example: "I want to style one card in my cards block, how do I do this?" Note: there is a tradeoff here. You will end up making more table-based blocks if you have many authored cards. If you find you're making too many tables or you prefer to have a "cards" block, you can always make one.
+Author Kit tries to align to common industry conventions. In the wild, [most](https://fluent2.microsoft.design/components/web/react/core/card/usage) [design](https://opensource.adobe.com/spectrum-web-components/components/card/) [systems](https://designsystem.digital.gov/components/card/) treat "card" as a singleton.
 
-Keeping consistent pluralization patterns for authors helps with discoverability and reduces training. Which also goes hand in hand with keeping a leaner and more maintainable codebase. The way you organize a series of card blocks is the exact same way you handle a series of teaser(s), carousel(s), and more. Structurally, keeping these the same will require fewer mental hurdles when writing layout code in section metadata.
+The authoring ergonomics of calling a singleton something plural can fall down when you want to style an individual item. Example: "I want to style one card in my cards block, how do I do this?" there is a tradeoff here. You will end up making more table-based blocks if you have many authored cards. If you find you're making too many tables or you prefer to have a "cards" block, you can always make one.
+
+Keeping consistent pluralization patterns for authors helps with discoverability and reduces training. This goes hand in hand with keeping a leaner and more maintainable codebase. The way you organize a series of card blocks is the exact same way you handle a series of teaser(s), carousel(s), and more. Structurally, keeping these the same will require fewer mental hurdles when writing layout code in section metadata.
 
 ## Why do I need to specify a production hostname for my project?
 It's not required, but it is recommended. For two reasons:
